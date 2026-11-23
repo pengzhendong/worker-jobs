@@ -1,6 +1,10 @@
 name: IPTV EPG
 on:
   workflow_dispatch:
+    inputs:
+      refresh_source:
+        description: Optional published bulk EPG source ID to refresh immediately
+        type: string
   schedule:
     - cron: '23 4,10,16,22 * * *'
 permissions:
@@ -12,7 +16,7 @@ jobs:
   epg:
     if: github.ref == 'refs/heads/master' && vars.IPTV_JOBS_ENABLED == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +30,7 @@ jobs:
         working-directory: vendor/iptv
         env:
           EPG_RUN_BUDGET_MS: '240000'
+          EPG_FORCE_SOURCE_ID: ${{ inputs.refresh_source }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.IPTV_CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_D1_DATABASE_ID: ${{ vars.IPTV_D1_DATABASE_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.IPTV_D1_TOKEN }}
