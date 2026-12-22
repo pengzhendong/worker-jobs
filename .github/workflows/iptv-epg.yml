@@ -43,6 +43,6 @@ jobs:
           if node --experimental-strip-types scripts/sync-epg.ts >/dev/null 2>&1; then
             echo "IPTV EPG task completed."
           else
-            echo "::error::IPTV EPG task failed. Inspect the private application's task status; raw business logs are not published here."
+            echo "::error::IPTV EPG task failed. Check the run summary for the failure stage and the private application for details."
             exit 1
           fi
